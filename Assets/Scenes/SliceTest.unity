@@ -41007,6 +41007,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6381501975854822460, guid: 0550539ee0d53c645b8216a833e39ded, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6411998899300610178, guid: 0550539ee0d53c645b8216a833e39ded, type: 3}
       propertyPath: m_Name
       value: Enemy
@@ -41058,7 +41062,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6411998899300610178, guid: 0550539ee0d53c645b8216a833e39ded, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2104290353}
   m_SourcePrefab: {fileID: 100100000, guid: 0550539ee0d53c645b8216a833e39ded, type: 3}
 --- !u!1 &546738428 stripped
 GameObject:
@@ -51278,13 +51285,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 918059764}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.64, y: 1, z: -13.66}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0.10208185, z: -0, w: 0.99477607}
+  m_LocalPosition: {x: 62.637, y: 1.98, z: -43.777}
+  m_LocalScale: {x: 3.3316984, y: 2.1901, z: 0.36429}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -11.718, z: 0}
 --- !u!114 &918059769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60101,7 +60108,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &1164687328
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -82602,6 +82609,40 @@ Transform:
   - {fileID: 1272544225}
   m_Father: {fileID: 322539727}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2104290346 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6411998899300610178, guid: 0550539ee0d53c645b8216a833e39ded, type: 3}
+  m_PrefabInstance: {fileID: 545391243}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2104290353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104290346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92797f335d11fda488af7b0717b57276, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PhysicalTrigger
+  requiredTag: Player
+  triggerOnce: 0
+  onTrigger:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1781206088}
+        m_TargetAssemblyTypeName: SceneTransition, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Lose
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &2104561810
 PrefabInstance:
   m_ObjectHideFlags: 0
