@@ -12,6 +12,7 @@ public class Inventory : MonoBehaviour
     InventoryUI ui;
     [SerializeField]
     AudioSource audioSource;
+    [SerializeField] NoteToast noteToast;
 
     [Header("Prefabs")]
     [SerializeField]
@@ -61,6 +62,7 @@ public class Inventory : MonoBehaviour
             AddItem(droppedItem.item);
 
             droppedItem.ApplyCollectionEffect(gameObject);
+            noteToast.DisplayToast(droppedItem.item.noteText);
 
             Destroy(other.gameObject);
 
