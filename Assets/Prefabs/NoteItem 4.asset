@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   id: Note_05
   description: Enemy Aggression
-  noteText: He's getting angrier, I just know it.
   icon: {fileID: 0}
   prefab: {fileID: 1150162537982110924, guid: af6ad181a816d504597f10557a10b873, type: 3}
   collectionEffect: 2

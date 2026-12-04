@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   id: Note_03
   description: Key Spawn
-  noteText: This could unlock some opportunities for me...
   icon: {fileID: 0}
   prefab: {fileID: 1150162537982110924, guid: af6ad181a816d504597f10557a10b873, type: 3}
   collectionEffect: 5
