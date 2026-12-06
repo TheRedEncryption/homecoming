@@ -14,6 +14,8 @@ public class Inventory : MonoBehaviour
     AudioSource audioSource;
     [SerializeField] NoteToast noteToast;
 
+    [SerializeField] private NoteWinManager noteWinManager;
+
     [Header("Prefabs")]
     [SerializeField]
     GameObject droppedItemPrefab;
@@ -60,6 +62,11 @@ public class Inventory : MonoBehaviour
 
             droppedItem.pickedUp = true;
             AddItem(droppedItem.item);
+
+            if (noteWinManager != null && !string.IsNullOrWhiteSpace(droppedItem.item.noteText)) 
+            {
+                noteWinManager.CollectedNote(droppedItem.item.id);
+            }
 
             droppedItem.ApplyCollectionEffect(gameObject);
             noteToast.DisplayToast(droppedItem.item.noteText);
