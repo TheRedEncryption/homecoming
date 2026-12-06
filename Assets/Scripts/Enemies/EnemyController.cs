@@ -87,7 +87,7 @@ public class EnemyController : MonoBehaviour
 
     private void Update()
     {
-        Patrol();
+        
         var distsnceToPlayer = Vector3.Distance(transform.position, player.position);
 
         switch (_state)
