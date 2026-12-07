@@ -11,6 +11,8 @@ public enum EnemyState
 
 public class EnemyController : MonoBehaviour
 {
+    private Animator animator;
+
     [Header("Refernces")]
     [SerializeField] private Transform player;
     [SerializeField] private Transform[] patrolPoints;
@@ -38,6 +40,7 @@ public class EnemyController : MonoBehaviour
 
     private void Awake()
     {
+
         _agent = GetComponent<NavMeshAgent>();
 
         originalSpeed = _agent.speed;
@@ -75,6 +78,9 @@ public class EnemyController : MonoBehaviour
     private void Start()
     {
         GoToNextPatrolPoint();
+        animator = GetComponent<Animator>();
+
+        animator.SetBool("IsPatroling", true);
     }
 
     public void UpdateEnemySpeed()
@@ -96,7 +102,13 @@ public class EnemyController : MonoBehaviour
                 Patrol();
                 if (distsnceToPlayer <= detectionRange && CanSeePlayer())
                 {
+                    animator.SetBool("IsFollowing", true);
+
                     _state = EnemyState.Following;
+                }
+                else
+                {
+                    animator.SetBool("IsFollowing", false);
                 }
 
                 break;
@@ -108,6 +120,8 @@ public class EnemyController : MonoBehaviour
                     _timeSinceLostPlayer += Time.deltaTime;
                     if (_timeSinceLostPlayer >= losePlayerTime)
                     {
+                        animator.SetBool("IsPatroling", true); 
+
                         _state = EnemyState.Patrolling;
                         GoToClosestPatrolPoint();
                     }
@@ -115,6 +129,7 @@ public class EnemyController : MonoBehaviour
                 else
                 {
                     _timeSinceLostPlayer = 0f;
+                    animator.SetBool("IsPatroling", false);
                 }
 
                 break;
@@ -163,11 +178,18 @@ public class EnemyController : MonoBehaviour
         _isWaiting = true;
         _agent.isStopped = true;
 
+        animator.SetBool("IsPatroling", false);
+        animator.SetBool("IsIdle", true);
+
         yield return new WaitForSeconds(patrolWaitTime);
+
+        animator.SetBool("IsIdle", false);
 
         _isWaiting = false;
         GoToNextPatrolPoint();
         _agent.isStopped = false;
+
+        animator.SetBool("IsPatroling", true);
     }
 
     private void GoToClosestPatrolPoint()
