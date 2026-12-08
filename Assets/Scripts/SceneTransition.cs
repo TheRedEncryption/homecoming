@@ -10,6 +10,8 @@ public class SceneTransition : MonoBehaviour
     public void LoadScene(string sceneName)
     {
         Time.timeScale = 1f; // in case game is paused
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         StartCoroutine(LoadLevel(sceneName));
     }
 
