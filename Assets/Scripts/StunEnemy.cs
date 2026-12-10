@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class StunEnemy : MonoBehaviour
 {
@@ -9,6 +10,20 @@ public class StunEnemy : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] private float stunRange = 10f;
+
+    [Header("Visual Effects")]
+    [SerializeField] private GameObject taserFlash;
+    [SerializeField] private float flashDuration = 0.15f;
+
+    private Coroutine flashRoutine;
+
+    private IEnumerator ShowTaserFlash() 
+    {
+        taserFlash.SetActive(true);
+        yield return new WaitForSeconds(flashDuration);
+        taserFlash.SetActive(false);
+        flashRoutine = null;
+    }
 
     private void OnEnable()
     {
@@ -32,6 +47,15 @@ public class StunEnemy : MonoBehaviour
     {
         // TODO: remember to implement stunning
         Debug.Log("Taser Activated!");
+
+        if(taserFlash != null)
+        {
+            if(flashRoutine != null)
+            {
+                StopCoroutine(flashRoutine);
+            }
+            flashRoutine = StartCoroutine(ShowTaserFlash());
+        }
 
         if (playerCamera == null) return;
 
