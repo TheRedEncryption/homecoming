@@ -6,6 +6,9 @@ public class NoteWinManager : MonoBehaviour
 {
     [Header("UI")]
     [SerializeField] private TMP_Text noteCounterText;
+    [SerializeField] private TMP_Text objText;
+
+
 
     [Range(3, 6)]
     public int requiredNotes = 3;
@@ -16,25 +19,46 @@ public class NoteWinManager : MonoBehaviour
 
     public void CollectedNote(string noteID) 
     {
-        if (collectedNoteIDs.Add(noteID)) 
+        if (collectedNoteIDs.Add(noteID))
         {
             collectedNotes++;
 
             UpdateNoteCounter();
+            UpdateObjective();
 
-            Debug.Log("Notes Collected: " + collectedNotes + "/" + requiredNotes);
+            Debug.Log("Notes Collected: " +
+                collectedNotes + "/" + requiredNotes);
 
             if (HasEnoughNotes())
             {
                 Debug.Log("Exit Unlocked");
             }
         }
-       
+
     }
 
     private void Start()
     {
         UpdateNoteCounter();
+
+        UpdateObjective();
+    }
+
+    private void UpdateObjective()
+    {
+        if (objText == null) return;
+
+        if (HasEnoughNotes())
+        {
+            objText.text =
+                "Find the exit and escape!";
+        }
+        else
+        {
+            objText.text =
+                "Collect " + requiredNotes +
+                " notes and avoid the creature.";
+        }
     }
 
     private void UpdateNoteCounter() 
@@ -45,6 +69,7 @@ public class NoteWinManager : MonoBehaviour
                 "Notes: " + collectedNotes + "/" + requiredNotes;
         }
     }
+
 
     public bool HasEnoughNotes()
     {
